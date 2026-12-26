@@ -42,6 +42,18 @@ export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; i
         <button className="menu-toggle" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
+      <section className="offers-section" id="offers"><div className="section-wrap">
+        <div className="section-heading offers-heading"><div><span className="eyebrow eyebrow-cyan">CHOISISSEZ VOTRE DURÉE</span><h2>Les offres</h2></div><p>Sans engagement. La durée choisie s’ajoute à votre accès actuel.</p></div>
+        {plans.length ? <div className="pricing-grid">{plans.map((plan) => <article key={plan.id} className={plan.is_featured ? 'plan-card plan-featured' : 'plan-card'}>
+          {plan.is_featured && <span className="popular-badge"><Sparkles size={13}/> LE PLUS CHOISI</span>}
+          <div className="plan-top"><div><span className="plan-duration">{plan.name}</span><span className="plan-days">{plan.duration_days} jours d’accès</span></div><span className="plan-index">{String(plans.indexOf(plan) + 1).padStart(2, '0')}</span></div>
+          <p className="plan-description">{plan.description}</p><div className="plan-price">{(plan.price_cents / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })}<span> €</span></div>
+          <ul className="plan-benefits">{plan.benefits.slice(0, 2).map((benefit) => <li key={benefit}><Check size={15}/>{benefit}</li>)}</ul>
+          <Link className={plan.is_featured ? 'button button-cyan plan-button' : 'button button-outline plan-button'} href={`/checkout?plan=${encodeURIComponent(plan.id)}`}>Choisir cette offre <ArrowRight size={16}/></Link>
+        </article>)}</div> : <div className="admin-empty public-empty">Nos offres sont momentanément indisponibles. Veuillez revenir dans quelques instants.</div>}
+        <p className="payment-note"><ShieldCheck size={16}/> Votre commande est préparée manuellement après confirmation du paiement. Aucun accès n’est envoyé automatiquement.</p>
+      </div></section>
+
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> LE DIVERTISSEMENT, EN FLUX CONTINU</div>
@@ -88,18 +100,6 @@ export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; i
           <article className="feature-card feature-gradient"><div className="feature-icon amber"><Headphones/></div><span className="feature-number">03 — À VOS CÔTÉS</span><h3>Un vrai support</h3><p>Notre équipe vous accompagne dans la préparation et la prise en main de vos accès.</p><a className="inline-link" href={supportHref}>Parler à l’équipe <ArrowRight size={15}/></a></article>
         </div>
       </section>
-
-      <section className="offers-section" id="offers"><div className="section-wrap">
-        <div className="section-heading offers-heading"><div><span className="eyebrow eyebrow-cyan">CHOISISSEZ VOTRE DURÉE</span><h2>Les offres</h2></div><p>Sans engagement. La durée choisie s’ajoute à votre accès actuel.</p></div>
-        {plans.length ? <div className="pricing-grid">{plans.map((plan) => <article key={plan.id} className={plan.is_featured ? 'plan-card plan-featured' : 'plan-card'}>
-          {plan.is_featured && <span className="popular-badge"><Sparkles size={13}/> LE PLUS CHOISI</span>}
-          <div className="plan-top"><div><span className="plan-duration">{plan.name}</span><span className="plan-days">{plan.duration_days} jours d’accès</span></div><span className="plan-index">{String(plans.indexOf(plan) + 1).padStart(2, '0')}</span></div>
-          <p className="plan-description">{plan.description}</p><div className="plan-price">{(plan.price_cents / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })}<span> €</span></div>
-          <ul className="plan-benefits">{plan.benefits.slice(0, 2).map((benefit) => <li key={benefit}><Check size={15}/>{benefit}</li>)}</ul>
-          <Link className={plan.is_featured ? 'button button-cyan plan-button' : 'button button-outline plan-button'} href={`/checkout?plan=${encodeURIComponent(plan.id)}`}>Choisir cette offre <ArrowRight size={16}/></Link>
-        </article>)}</div> : <div className="admin-empty public-empty">Nos offres sont momentanément indisponibles. Veuillez revenir dans quelques instants.</div>}
-        <p className="payment-note"><ShieldCheck size={16}/> Votre commande est préparée manuellement après confirmation du paiement. Aucun accès n’est envoyé automatiquement.</p>
-      </div></section>
 
       <section className="section-wrap devices-section" id="devices"><div className="devices-copy"><span className="eyebrow eyebrow-cyan">VOTRE ÉCRAN, VOTRE CHOIX</span><h2>Ça fonctionne sur<br/>ce que vous avez déjà.</h2><p>Retrouvez une expérience adaptée à vos habitudes, à la maison comme en déplacement.</p><a href="#offers" className="text-link">Voir les offres <ArrowRight size={16}/></a></div><div className="device-grid">{devices.map(({label, icon: Icon}) => <div className="device-card" key={label}><Icon size={23}/><span>{label}</span><Check size={16} className="device-check"/></div>)}<div className="device-note"><span className="live-dot"/> Téléphone, tablette ou grand écran</div></div></section>
 
