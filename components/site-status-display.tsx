@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CircleAlert, Megaphone, Wrench } from 'lucide-react'
+import { ArrowRight, CircleAlert, Megaphone, Wrench } from 'lucide-react'
 
 export function SiteAnnouncement({ title, body, tone }: { title: string; body: string; tone: string }) {
   const isWarning = tone === 'warning'
@@ -11,15 +11,16 @@ export function SiteAnnouncement({ title, body, tone }: { title: string; body: s
   )
 }
 
-export function SiteMaintenance({ message }: { message: string }) {
+export function SiteMaintenance({ message, loginNotice = false }: { message: string; loginNotice?: boolean }) {
   return (
     <main className="maintenance-screen">
       <div className="maintenance-mark"><Wrench size={20} /></div>
       <span className="eyebrow">ZOESTREAM · INTERVENTION EN COURS</span>
       <h1>Nous revenons bientôt.</h1>
       <p>{message}</p>
+      {loginNotice && <p className="maintenance-login-notice" role="status">Le site est en maintenance. Revenez plus tard.</p>}
       <div className="maintenance-rule" />
-      <Link href="/auth/login">Accès réservé à l’équipe</Link>
+      <Link className="button button-outline maintenance-staff-button" href="/auth/login?next=%2Fadmin">Accès réservé à l’équipe <ArrowRight size={15} /></Link>
     </main>
   )
 }

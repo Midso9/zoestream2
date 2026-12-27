@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BadgeEuro, Headset, LayoutDashboard, Package, ChartNoAxesCombined, Users, Settings2, MessageSquareText } from 'lucide-react'
+import { BadgeEuro, Headset, LayoutDashboard, Package, ChartNoAxesCombined, Users, Settings2, MessageSquareText, PanelsTopLeft } from 'lucide-react'
 
 type Role = 'support' | 'commercial' | 'analyst' | 'admin' | 'super_admin'
 type NavigationItem = { label: string; href: string; icon: typeof LayoutDashboard; roles: Role[] }
@@ -8,6 +8,7 @@ const items: NavigationItem[] = [
   { label: 'Vue d’ensemble', href: '/admin', icon: LayoutDashboard, roles: ['admin', 'super_admin'] },
   { label: 'Commandes', href: '/admin/orders', icon: Package, roles: ['admin', 'super_admin'] },
   { label: 'Outils du site', href: '/admin/site', icon: Settings2, roles: ['admin', 'super_admin'] },
+  { label: 'Sélection d’accueil', href: '/admin/showcase', icon: PanelsTopLeft, roles: ['admin', 'super_admin'] },
   { label: 'Offres & tarifs', href: '/admin/offers', icon: BadgeEuro, roles: ['commercial', 'admin', 'super_admin'] },
   { label: 'Support', href: '/admin/support', icon: Headset, roles: ['support', 'admin', 'super_admin'] },
   { label: 'Discussions', href: '/admin/discussions', icon: MessageSquareText, roles: ['support', 'commercial', 'analyst', 'admin', 'super_admin'] },

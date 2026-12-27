@@ -15,9 +15,10 @@ export function AuthForm({ initialMode, planId, nextPath, errorCode }: { initial
   const [name, setName] = useState('')
   const [verificationCode, setVerificationCode] = useState('')
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<{ type: 'error' | 'success'; text: string } | null>(errorCode ? { type: 'error', text: 'La confirmation n’a pas abouti. Connectez-vous ou demandez un nouvel e-mail.' } : null)
+  const [message, setMessage] = useState<{ type: 'error' | 'success'; text: string } | null>(errorCode ? { type: 'error', text: errorCode === 'login' ? 'Connectez-vous pour continuer.' : 'La confirmation n’a pas abouti. Connectez-vous ou demandez un nouvel e-mail.' } : null)
   const router = useRouter()
-  const postAuthPath = planId ? `/checkout?plan=${encodeURIComponent(planId)}` : nextPath ?? '/account'
+  const destinationPath = planId ? `/checkout?plan=${encodeURIComponent(planId)}` : nextPath ?? '/account'
+  const postAuthPath = `/auth/continue?next=${encodeURIComponent(destinationPath)}`
 
   function getConfirmationRedirectUrl() {
     const url = new URL(process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth/callback`)

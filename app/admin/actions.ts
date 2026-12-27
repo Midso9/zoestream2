@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { SHOWCASE_SLOTS, type ShowcaseItem, type ShowcaseSlot } from '@/lib/showcase-content'
+import { createSignedShowcaseUpload, ensureShowcaseBucket, getShowcaseItems, writeShowcaseItems } from '@/lib/showcase-storage'
 
 const commercialRoles = ['commercial', 'admin', 'super_admin']
 const supportRoles = ['support', 'admin', 'super_admin']
@@ -151,4 +153,71 @@ export async function toggleMaintenance(formData: FormData) {
   revalidatePath('/', 'layout')
   revalidatePath('/admin/site')
   redirect('/admin/site?saved=maintenance')
+}
+
+export async function saveShowcaseItem(formData: FormData) {
+  await authorize(adminRoles)
+  const slot = String(formData.get('slot') ?? '') as ShowcaseSlot
+  const title = String(formData.get('title') ?? '').trim()
+  const featuredTitle = String(formData.get('featuredTitle') ?? '').trim()
+  const label = String(formData.get('label') ?? '').trim()
+  const description = String(formData.get('description') ?? '').trim()
+  const imageAlt = String(formData.get('imageAlt') ?? '').trim()
+  const mediaFit = String(formData.get('mediaFit') ?? '')
+  const featuredOrder = Number(formData.get('featuredOrder'))
+  const mediaPath = String(formData.get('mediaPath') ?? '').trim()
+  const validMediaPath = !mediaPath || (
+    mediaPath.startsWith(`media/${slot}/`) &&
+    /^media\/(?:left|center|right)\/[0-9a-f-]{36}\.(?:jpg|png|webp|avif|mp4|webm)$/i.test(mediaPath)
+  )
+
+  if (
+    !SHOWCASE_SLOTS.includes(slot) || !title || title.length > 80 || !featuredTitle || featuredTitle.length > 60 || !label || label.length > 80 ||
+    !description || description.length > 320 || !imageAlt || imageAlt.length > 200 ||
+    !['cover', 'contain'].includes(mediaFit) || !Number.isInteger(featuredOrder) ||
+    featuredOrder < 1 || featuredOrder > SHOWCASE_SLOTS.length || !validMediaPath
+  ) redirect(`/admin/showcase?error=invalid#${slot}`)
+
+  const existingItems = await getShowcaseItems()
+  const current = existingItems.find((item) => item.slot === slot)
+  if (!current) redirect('/admin/showcase?error=invalid')
+  const orderConflict = existingItems.find((item) => item.slot !== slot && item.featuredOrder === featuredOrder)
+  let savedItems: ShowcaseItem[] = existingItems.map((item) => ({
+    ...item,
+    featuredOrder: orderConflict && item.slot === orderConflict.slot ? current.featuredOrder : item.featuredOrder,
+  }))
+
+  try {
+    const admin = await ensureShowcaseBucket()
+    const uploadedUrl = mediaPath ? admin.storage.from('zoe-showcase').getPublicUrl(mediaPath).data.publicUrl : null
+    const uploadedType = /\.(?:mp4|webm)$/i.test(mediaPath) ? 'video' as const : 'image' as const
+    savedItems = savedItems.map((item) => item.slot === slot ? {
+      ...item,
+      title,
+      featuredTitle,
+      label,
+      description,
+      imageAlt,
+      mediaFit: mediaFit as ShowcaseItem['mediaFit'],
+      featuredOrder,
+      ...(uploadedUrl ? { mediaUrl: uploadedUrl, mediaType: uploadedType } : {}),
+    } : item)
+    await writeShowcaseItems(admin, savedItems)
+  } catch {
+    redirect(`/admin/showcase?error=save#${slot}`)
+  }
+
+  revalidatePath('/', 'page')
+  revalidatePath('/admin/showcase')
+  redirect(`/admin/showcase?saved=1#${slot}`)
+}
+
+export async function createShowcaseUpload(slotValue: string, mimeType: string, size: number) {
+  await authorize(adminRoles)
+  if (!SHOWCASE_SLOTS.includes(slotValue as ShowcaseSlot) || !Number.isFinite(size) || size < 1 || size > 20 * 1024 * 1024) return { error: 'invalid' as const }
+  try {
+    return { ...await createSignedShowcaseUpload(slotValue as ShowcaseSlot, mimeType, size), error: null }
+  } catch {
+    return { error: 'upload' as const }
+  }
 }

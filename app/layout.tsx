@@ -41,7 +41,8 @@ export default async function RootLayout({
   const requestHeaders = await headers()
   const pathname = requestHeaders.get('x-zoe-pathname') ?? '/'
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
-  const isBypassRoute = isAdminRoute || pathname === '/auth' || pathname.startsWith('/auth/') || pathname === '/api' || pathname.startsWith('/api/')
+  const isMaintenanceRoute = pathname === '/maintenance'
+  const isBypassRoute = isAdminRoute || isMaintenanceRoute || pathname === '/auth' || pathname.startsWith('/auth/') || pathname === '/api' || pathname.startsWith('/api/')
   const supabase = await createClient()
   const { data: siteControl } = await supabase
     .from('zoe_site_control')

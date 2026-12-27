@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowDown, ArrowRight, Check, ChevronDown, CirclePlay, Headphones, Menu, MonitorPlay, ShieldCheck, Smartphone, Sparkles, Tv, X } from 'lucide-react'
 import { StreamingShowcase } from '@/components/streaming-showcase'
+import type { ShowcaseItem } from '@/lib/showcase-content'
 
 export type Plan = {
   id: string
@@ -27,7 +28,7 @@ const devices = [
   { label: 'Box Android', icon: MonitorPlay }, { label: 'PC & Mac', icon: MonitorPlay },
 ]
 
-export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; isAuthenticated: boolean; isAdmin: boolean }) {
+export function HomePage({ plans, isAuthenticated, isAdmin, showcaseItems }: { plans: Plan[]; isAuthenticated: boolean; isAdmin: boolean; showcaseItems: ShowcaseItem[] }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const supportHref = isAuthenticated ? '/account/support' : '/auth/login?next=%2Faccount%2Fsupport'
@@ -69,7 +70,7 @@ export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; i
             <div className="orb orb-2" />
             <div className="orb orb-3" />
           </div>
-          <StreamingShowcase />
+          <StreamingShowcase items={showcaseItems} />
           <div className="scene-info">
             <span className="info-badge">EXPÉRIENCE CINÉMATIQUE 01</span>
             <span className="info-glow" />
