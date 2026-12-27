@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { headers } from 'next/headers'
+import { SiteDisplayGate } from '@/components/site-display-gate'
 import { SiteAnnouncement, SiteMaintenance } from '@/components/site-status-display'
 import { createClient } from '@/lib/supabase/server'
 import './globals.css'
@@ -38,11 +38,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const requestHeaders = await headers()
-  const pathname = requestHeaders.get('x-zoe-pathname') ?? '/'
-  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
-  const isMaintenanceRoute = pathname === '/maintenance'
-  const isBypassRoute = isAdminRoute || isMaintenanceRoute || pathname === '/auth' || pathname.startsWith('/auth/') || pathname === '/api' || pathname.startsWith('/api/')
   const supabase = await createClient()
   const { data: siteControl } = await supabase
     .from('zoe_site_control')
@@ -57,20 +52,17 @@ export default async function RootLayout({
     maintenance_enabled: false,
     maintenance_message: 'Nous effectuons une courte maintenance. Merci de revenir dans quelques instants.',
   }
-  const showMaintenance = siteState.maintenance_enabled && !isBypassRoute
-  const showAnnouncement = siteState.announcement_enabled && !isAdminRoute && !showMaintenance
-
   return (
     <html lang="fr" data-scroll-behavior="smooth">
       <body className="antialiased">
-        {showMaintenance ? (
-          <SiteMaintenance message={siteState.maintenance_message} />
-        ) : (
-          <>
-            {showAnnouncement && <SiteAnnouncement title={siteState.announcement_title} body={siteState.announcement_body} tone={siteState.announcement_tone} />}
-            {children}
-          </>
-        )}
+        <SiteDisplayGate
+          maintenanceEnabled={siteState.maintenance_enabled}
+          announcementEnabled={siteState.announcement_enabled}
+          maintenanceContent={<SiteMaintenance message={siteState.maintenance_message} />}
+          announcementContent={<SiteAnnouncement title={siteState.announcement_title} body={siteState.announcement_body} tone={siteState.announcement_tone} />}
+        >
+          {children}
+        </SiteDisplayGate>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

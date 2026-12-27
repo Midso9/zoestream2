@@ -2,7 +2,6 @@ import { type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/proxy'
 
 export async function proxy(request: NextRequest) {
-  request.headers.set('x-zoe-pathname', request.nextUrl.pathname)
   return updateSession(request)
 }
 
