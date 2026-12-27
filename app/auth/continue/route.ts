@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     if (profile?.role === 'admin' || profile?.role === 'super_admin') {
       return NextResponse.redirect(new URL('/admin', request.url))
     }
-    return NextResponse.redirect(new URL('/maintenance?login=blocked', request.url))
+    return NextResponse.redirect(new URL('/auth/login?error=not-admin&next=%2Fadmin', request.url))
   }
   return NextResponse.redirect(new URL(safeNextPath(request.nextUrl.searchParams.get('next')) ?? '/account', request.url))
 }
