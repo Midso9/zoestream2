@@ -42,18 +42,6 @@ export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; i
         <button className="menu-toggle" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
-      <section className="offers-section" id="offers"><div className="section-wrap">
-        <div className="section-heading offers-heading"><div><span className="eyebrow eyebrow-cyan">CHOISISSEZ VOTRE DURÉE</span><h2>Les offres</h2></div><p>Sans engagement. La durée choisie s’ajoute à votre accès actuel.</p></div>
-        {plans.length ? <div className="pricing-grid">{plans.map((plan) => <article key={plan.id} className={plan.is_featured ? 'plan-card plan-featured' : 'plan-card'}>
-          {plan.is_featured && <span className="popular-badge"><Sparkles size={13}/> LE PLUS CHOISI</span>}
-          <div className="plan-top"><div><span className="plan-duration">{plan.name}</span><span className="plan-days">{plan.duration_days} jours d’accès</span></div><span className="plan-index">{String(plans.indexOf(plan) + 1).padStart(2, '0')}</span></div>
-          <p className="plan-description">{plan.description}</p><div className="plan-price">{(plan.price_cents / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })}<span> €</span></div>
-          <ul className="plan-benefits">{plan.benefits.slice(0, 2).map((benefit) => <li key={benefit}><Check size={15}/>{benefit}</li>)}</ul>
-          <Link className={plan.is_featured ? 'button button-cyan plan-button' : 'button button-outline plan-button'} href={`/checkout?plan=${encodeURIComponent(plan.id)}`}>Choisir cette offre <ArrowRight size={16}/></Link>
-        </article>)}</div> : <div className="admin-empty public-empty">Nos offres sont momentanément indisponibles. Veuillez revenir dans quelques instants.</div>}
-        <p className="payment-note"><ShieldCheck size={16}/> Votre commande est préparée manuellement après confirmation du paiement. Aucun accès n’est envoyé automatiquement.</p>
-      </div></section>
-
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> LE DIVERTISSEMENT, EN FLUX CONTINU</div>
@@ -91,6 +79,18 @@ export function HomePage({ plans, isAuthenticated, isAdmin }: { plans: Plan[]; i
       </section>
 
       <section className="trust-strip" aria-label="Points forts"><div><ShieldCheck/><span>Accès préparé manuellement</span></div><div><Headphones/><span>Une équipe à votre écoute</span></div><div><MonitorPlay/><span>Vos appareils, votre choix</span></div></section>
+
+      <section className="offers-section" id="offers"><div className="section-wrap">
+        <div className="section-heading offers-heading"><div><span className="eyebrow eyebrow-cyan">CHOISISSEZ VOTRE DURÉE</span><h2>Les offres</h2></div><p>Sans engagement. La durée choisie s’ajoute à votre accès actuel.</p></div>
+        {plans.length ? <div className="pricing-grid">{plans.map((plan) => <article key={plan.id} className={plan.is_featured ? 'plan-card plan-featured' : 'plan-card'}>
+          {plan.is_featured && <span className="popular-badge"><Sparkles size={13}/> LE PLUS CHOISI</span>}
+          <div className="plan-top"><div><span className="plan-duration">{plan.name}</span><span className="plan-days">{plan.duration_days} jours d’accès</span></div><span className="plan-index">{String(plans.indexOf(plan) + 1).padStart(2, '0')}</span></div>
+          <p className="plan-description">{plan.description}</p><div className="plan-price">{(plan.price_cents / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })}<span> €</span></div>
+          <ul className="plan-benefits">{plan.benefits.slice(0, 2).map((benefit) => <li key={benefit}><Check size={15}/>{benefit}</li>)}</ul>
+          <Link className={plan.is_featured ? 'button button-cyan plan-button' : 'button button-outline plan-button'} href={`/checkout?plan=${encodeURIComponent(plan.id)}`}>Choisir cette offre <ArrowRight size={16}/></Link>
+        </article>)}</div> : <div className="admin-empty public-empty">Nos offres sont momentanément indisponibles. Veuillez revenir dans quelques instants.</div>}
+        <p className="payment-note"><ShieldCheck size={16}/> Votre commande est préparée manuellement après confirmation du paiement. Aucun accès n’est envoyé automatiquement.</p>
+      </div></section>
 
       <section className="section-wrap feature-section" id="features">
         <div className="section-heading"><div><span className="eyebrow eyebrow-cyan">LE PLAISIR, SANS COMPLICATION</span><h2>Tout ce que vous aimez.<br/><span>Au même endroit.</span></h2></div><p>Une expérience accessible, pensée pour s’adapter à votre quotidien et à vos écrans.</p></div>
