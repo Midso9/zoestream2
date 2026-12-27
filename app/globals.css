@@ -41,7 +41,7 @@ button { font: inherit; }
 .button-outline { border-color: #303a4e; color: #e8ecf5; background: rgba(255,255,255,.015); }
 .button-outline:hover { border-color: var(--cyan); background: rgba(85,217,232,.07); }
 .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: white; border-radius: 10px; padding: 9px; }
-.hero { min-height: 650px; position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 62px; padding-top: 36px; padding-bottom: 68px; }
+.hero { min-height: 650px; position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 62px; padding-top: 36px; padding-bottom: 68px; overflow-x: clip; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 22px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #b3bdcc; letter-spacing: 1.35px; font-size: 10px; font-weight: 700; }
 .eyebrow-cyan { color: var(--cyan); }
@@ -783,4 +783,25 @@ body {
   .plan-duration { font-size: 16px; }
   .plan-price { font-size: 29px; }
   .plan-benefits { gap: 7px; font-size: 8px; }
+}
+
+/* Final responsive polish */
+@media (max-width: 640px) {
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 12px 18px;
+    padding: 16px 18px;
+    overflow: visible;
+  }
+  .trust-strip div { white-space: nowrap; }
+  .trust-strip div:last-child { grid-column: 1 / -1; justify-self: center; }
+  .plan-card { min-height: 238px; padding: 16px 14px 14px; }
+  .plan-description { margin-top: 10px; }
+  .plan-benefits { margin: 11px 0 13px; }
+}
+@media (max-width: 380px) {
+  .trust-strip { grid-template-columns: 1fr; gap: 12px; }
+  .trust-strip div, .trust-strip div:last-child { justify-self: center; grid-column: auto; }
 }
