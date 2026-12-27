@@ -27,7 +27,7 @@ export function AuthForm({ initialMode, planId, nextPath, errorCode, adminAccess
   useEffect(() => {
     if (errorCode !== 'not-admin') return
     const timeout = window.setTimeout(() => {
-      router.replace('/maintenance')
+      router.replace('/')
     }, 2000)
     return () => window.clearTimeout(timeout)
   }, [errorCode, router])
