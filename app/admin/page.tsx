@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { AlertCircle, ArrowUpRight, BadgeEuro, CirclePlay, ClipboardList, Headset, Megaphone, MessageSquareText, Package, PanelsTopLeft, Settings2, ShieldCheck, Wrench } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, BadgeEuro, CirclePlay, ClipboardList, Headset, Megaphone, MessageSquareText, Package, PanelsTopLeft, Send, Settings2, ShieldCheck, Wrench } from 'lucide-react'
 import { AdminNavigation, roleHomePath } from '@/components/admin-navigation'
 import { createClient } from '@/lib/supabase/server'
 
@@ -58,6 +58,7 @@ export default async function AdminPage() {
           <Link className="admin-quick-link" href="/admin/discussions"><MessageSquareText size={16} /><span>Discussions d’équipe</span><ArrowUpRight size={14} /></Link>
           <Link className="admin-quick-link" href="/admin/site"><Megaphone size={16} /><span>Annonce & maintenance</span><ArrowUpRight size={14} /></Link>
           <Link className="admin-quick-link" href="/admin/showcase"><PanelsTopLeft size={16} /><span>Mettre la sélection à jour</span><ArrowUpRight size={14} /></Link>
+          <Link className="admin-quick-link" href="/admin/telegram"><Send size={16} /><span>Publier une actu Telegram</span><ArrowUpRight size={14} /></Link>
           <Link className="admin-quick-link" href="/admin/offers"><BadgeEuro size={16} /><span>Gérer les offres</span><ArrowUpRight size={14} /></Link>
         </nav>
 
