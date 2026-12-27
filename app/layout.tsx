@@ -1,5 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { SiteDisplayGate } from '@/components/site-display-gate'
 import { SiteAnnouncement, SiteMaintenance } from '@/components/site-status-display'
 import { createClient } from '@/lib/supabase/server'
@@ -51,6 +53,14 @@ export default async function RootLayout({
     announcement_tone: 'info',
     maintenance_enabled: false,
     maintenance_message: 'Nous effectuons une courte maintenance. Merci de revenir dans quelques instants.',
+  }
+  const requestHeaders = await headers()
+  const pathname = requestHeaders.get('x-zoe-pathname') ?? '/'
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
+  const isMaintenanceRoute = pathname === '/maintenance'
+  const isAuthRoute = pathname === '/auth' || pathname.startsWith('/auth/')
+  if (siteState.maintenance_enabled && pathname !== '/' && !isAdminRoute && !isMaintenanceRoute && !isAuthRoute) {
+    redirect('/maintenance')
   }
   return (
     <html lang="fr" data-scroll-behavior="smooth">
